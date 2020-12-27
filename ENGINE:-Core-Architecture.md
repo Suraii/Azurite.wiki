@@ -4,4 +4,4 @@
 
 # STATE MACHINE:
 
-![alternative text](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://github.com/Suraii/Azurite/blob/documentation/documentation/engine_state_machine.md)
+![alternative text](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/Suraii/Azurite/documentation/documentation/engine_state_machine.md)

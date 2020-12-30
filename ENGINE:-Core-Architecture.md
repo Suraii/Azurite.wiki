@@ -12,3 +12,8 @@ Each instance of **Game** should represent one game. Each **Game** class will co
 The States manager class
 
 ![alternative text](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/Suraii/Azurite/documentation/documentation/engine_state_machine.md)
+
+# COMPONENTS STORAGE
+The generic data container
+
+![alternative text](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/Suraii/Azurite/documentation/documentation/engine_components_storage.md)

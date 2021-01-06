@@ -17,3 +17,9 @@ The States manager class
 The generic data container
 
 ![alternative text](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/Suraii/Azurite/documentation/documentation/engine_components_storage.md)
+
+# SYSTEMS MANAGER
+The game logic functions manager
+
+![alternative text](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/Suraii/Azurite/documentation/documentation/engine_systems_manager.md)
+

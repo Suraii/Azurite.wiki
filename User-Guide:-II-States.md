@@ -188,3 +188,13 @@ class PauseState : public Azurite::AState {
     void onResume(Azurite::Game &instance) {}
 };
 ```
+
+Doing this will also call the resumed state's `onResume` method.
+
+## TLDR
+_Wow, that was a long one, hope I was clear enough !_
+
+- States are used to manage the different game scenes
+- You can either replace states by other ones or stack them, pausing the below ones
+- When you leave the current state the game switch to the below one, if you leave the last state, the game stops
+

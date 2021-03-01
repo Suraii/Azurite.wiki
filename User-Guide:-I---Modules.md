@@ -29,6 +29,5 @@ int main() {
     .useAsAudioModule() // ... Audio module
     .useAsAssetModule() // ... Asset module
     .useAsDisplayModule(); // ... Display module
- 
 }
 ```

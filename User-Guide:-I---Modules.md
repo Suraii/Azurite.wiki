@@ -114,8 +114,10 @@ int main()
 ```
 
 That's all for modules !
-### TLDR
+## TLDR
 - Modules are used for input / output
 - Placeholders are special types of modules, like display module or asset module
 - There's a built-in Sfml module that can be used as any of the 4 placeholders
 - You can create your own modules if needed
+
+_Don't hesitate to contact me if you need anything !_

@@ -73,5 +73,49 @@ int main()
 
     module.do_network_things(); // Calling our dummy method 
 }
-
 ```
+## Creating placeholder modules
+Let's say you want to use something else than the Sfml module for displaying sprite. Well you can create your own class, it just have to inherit the Display module abstract class, named ADisplayModule.
+### Example
+```cpp
+#include <Azurite/Game.hpp>
+#include <Azurite/Modules.hpp>
+
+class MyDisplayModule : public Azurite::ADisplayModule { // Creating your module class
+    // Placeholders abstracts like ADisplayModule inherits AModule, so you have to implement its methods and call its ctor
+    MyDisplayModule(Azurite::Game &owner) : ADisplayModule(owner), AModule(owner) {}
+    ~MyDisplayModule() {}
+    // Same behavior than on the above custom module
+    void onStart() override {
+    }
+    void onTick() override {
+    }
+    void onStop() override {
+    }
+    // These methods will be called on drawable entities (you'll see these on the entity chapter)
+    // Implement them how you want
+    void drawSprite(const std::string spriteSheet, unsigned tileId, Azurite::Transform2D transform) override {
+
+    }
+    void drawRectangle(Azurite::Transform2D shape, Azurite::Color color) override {
+
+    }
+};
+
+int main()
+{
+    Azurite::Game game;
+
+    std::unique_ptr<Azurite::AModule> my_display_mod(new MyDisplayModule(game));
+
+    game.addModule("my", std::move(my_display_mod))
+    .useAsDisplayModule();
+}
+```
+
+That's all for modules !
+### TLDR
+- Modules are used for input / output
+- Placeholders are special types of modules, like display module or asset module
+- There's a built-in Sfml module that can be used as any of the 4 placeholders
+- You can create your own modules if needed

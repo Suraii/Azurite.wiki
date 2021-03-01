@@ -1,5 +1,5 @@
-## I - Modules
-### What's a module ?
+# I - Modules
+## What's a module ?
 Let's start with the basics.
 
 Modules are part of the game that allows it to communicate with its environment (keyboard, screen, speakers, ...).
@@ -30,4 +30,48 @@ int main() {
     .useAsAssetModule() // ... Asset module
     .useAsDisplayModule(); // ... Display module
 }
+```
+## Creating your own modules
+If the built-in Sfml module doesn't fulfill all your needs, don't worry you can add your own modules.
+### New types of module
+If you need modules for different things than, input, audio, asset or display, you can create your own modules types. You just have to create a class that inherit the module abstract class, named AModule.
+### Example
+Let's say you want to create a multiplayer game, and to do so, you want to implement a Network module.
+```cpp
+#include <Azurite/Game.hpp>
+#include <Azurite/Modules.hpp> // The modules abstract classes header
+
+#include <iostream>
+
+class NetworkModule : public Azurite::AModule { // Creating our module class
+public:
+    NetworkModule(Azurite::Game &owner) : AModule(owner) {} // We need a reference to the game motherclass in the ctor
+    ~NetworkModule() {}
+    void onStart() override {
+        // Things to do when the game starts
+    }
+    void onTick() override {
+        // Things to do on each game tick (100 times / second)
+    }
+    void onStop() override {
+        // Things to do when the game stops
+    }
+    void do_network_things() { // Dummy method
+        std::cout << "Doing network things" << std::endl;
+    }
+};
+
+int main()
+{
+    Azurite::Game game;
+
+    std::unique_ptr<Azurite::AModule> network_mod(new NetworkModule(game)); // Creating an instance of our module
+
+    game.addModule("network", std::move(network_module)); // Adding it to the game
+
+    NetworkModule &module = dynamic_cast<NetworkModule &>(game.getModule("network")); // Fetching our module from the game class
+
+    module.do_network_things(); // Calling our dummy method 
+}
+
 ```

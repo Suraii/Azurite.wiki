@@ -139,11 +139,50 @@ class MainState : public Azurite::AState {
 };
 ```
 ## Pause and Stacking states
-Okay now let's add a third State to our system, a system for a pause menu named PauseState.
+Okay now let's add a third State to our system, a state for a pause menu named PauseState.
 ```cpp
 class PauseState : public Azurite::AState {
     void onStart(Azurite::Game &instance) {}
     void onTick(Azurite::Game &instance) {}
+    void onStop(Azurite::Game &instance) {}
+    void onPause(Azurite::Game &instance) {}
+    void onResume(Azurite::Game &instance) {}
+};
+```
+Okay now let's implement the pause in our GameState.
+```cpp
+class GameState : public Azurite::AState {
+    void onStart(Azurite::Game &instance) {}
+    void onTick(Azurite::Game &instance) {
+        while (auto event = readEvent()) {
+            if (event.name == "Game Paused") {
+                PauseState state; // Creating our new state
+                instance.stateMachine.stackState(std::make_unique<GameState>(state));
+            }
+        }
+    }
+    void onStop(Azurite::Game &instance) {}
+    void onPause(Azurite::Game &instance) {}
+    void onResume(Azurite::Game &instance) {}
+};
+```
+You can notice that here, we used `stackState` instead of `setState`, what's the difference ?
+- `setState` destroy the current state and replace it with the input state
+- `stackState` **pause** the current state (calling its `onPause` method) and put the input state "above" it. The input state therefore become the new current state.
+
+Okay now we just need one last little change, resuming, being stuck forever in a pause menu ins't really optimal, let's quickly add this in the pause menu.
+
+```cpp
+class PauseState : public Azurite::AState {
+    void onStart(Azurite::Game &instance) {}
+    void onTick(Azurite::Game &instance) {
+        while (auto event = readEvent()) {
+            if (event.name == "Game Resumed")
+                instance.stateMachine.leaveCurrentState(); // Doing this will destroy the current state
+                // But here the game won't stop like before, because there is another stack below the current one
+                // So instead and exiting because it is stateless, the game will simply switch to the below state
+        }
+    }
     void onStop(Azurite::Game &instance) {}
     void onPause(Azurite::Game &instance) {}
     void onResume(Azurite::Game &instance) {}

@@ -22,6 +22,7 @@ Installing Azurite Engine
 
 `azurite install`
 
+_azurite's cli is by default install in ~/.local/bin, if your system can't find azurite's executable add this folder to your PATH
 
 **Note:** If you're having issues with `conan`, try this
 

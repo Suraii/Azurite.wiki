@@ -1,3 +1,3 @@
-#User guide
-- intro
-- modules
+# User guide
+- [Intro](https://github.com/Suraii/Azurite/wiki/User-Guide:-Intro)
+- [I - modules](https://github.com/Suraii/Azurite/wiki/User-Guide:-I---Modules)

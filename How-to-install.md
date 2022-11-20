@@ -26,7 +26,7 @@ _azurite's cli is by default installed in ~/.local/bin, if your system can't fin
 
 **Note:** If you're having issues with `conan`, try this
 
-`conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-cona`
+`conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan`
 
 `conan remote add bintray_bincrafters https://api.bintray.com/conan/bincrafters/public-conan`
 
